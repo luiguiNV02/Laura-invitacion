@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Invitación Especial - El Cumpleaños de Laura</title>
+
+    <!-- Google Fonts: Elegant Serif for Titles & Modern Sans-Serif for text -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Outfit:wght@300;400;600;700&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+    <!-- Ambient floating glow orbs -->
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+
+    <!-- Particles Background Container -->
+    <div class="particles-container" id="particles"></div>
+
+    <!-- Audio Element for background music -->
+    <audio id="bg-music" src="music/Bad Bunny - Yo Perreo Sola (LetraLyrics).mp3.mpeg" loop></audio>
+
+    <!-- Floating music visualizer/toggle button -->
+    <button class="music-toggle" id="music-toggle" aria-label="Reproducir/Pausar música">
+        <div class="music-bars">
+            <div class="bar"></div>
+            <div class="bar"></div>
+            <div class="bar"></div>
+            <div class="bar"></div>
+        </div>
+    </button>
+
+    <!-- Splash Screen (VIP Gatepass) -->
+    <div class="splash" id="splash">
+        <div class="envelope">
+            <div class="crown-icon">👑</div>
+            <span class="vip-tag">Pase VIP Exclusivo</span>
+            <h1 class="splash-title">Laura's Birthday</h1>
+            <p class="splash-subtitle">Viernes 24 • 8:00 PM</p>
+            <button class="open-btn" id="open-btn">
+                <span>ABRIR INVITACIÓN</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Main Invitation content -->
+    <div class="container">
+        <div class="invitation-card">
+            <div class="card-glow"></div>
+
+            <!-- Header Section -->
+            <p class="invitation-header">Estás Invitado</p>
+            <div class="decor-divider"></div>
+            <p class="invitation-subtext">A celebrar el cumpleaños de</p>
+            <h1 class="laura-title">Laura</h1>
+            <p class="event-tagline">¡Se viene una noche inolvidable de fiesta, música y buena compañía! No puedes
+                faltar.</p>
+
+            <!-- Countdown Timer -->
+            <div class="countdown-container" id="countdown">
+                <div class="countdown-item">
+                    <span class="countdown-num" id="days">00</span>
+                    <span class="countdown-label">Días</span>
+                </div>
+                <div class="countdown-item">
+                    <span class="countdown-num" id="hours">00</span>
+                    <span class="countdown-label">Horas</span>
+                </div>
+                <div class="countdown-item">
+                    <span class="countdown-num" id="minutes">00</span>
+                    <span class="countdown-label">Mins</span>
+                </div>
+                <div class="countdown-item">
+                    <span class="countdown-num" id="seconds">00</span>
+                    <span class="countdown-label">Segs</span>
+                </div>
+            </div>
+
+            <!-- Details Cards Grid -->
+            <div class="details-grid">
+                <div class="detail-card">
+                    <div class="detail-icon">
+                        <!-- Calendar Icon SVG -->
+                        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path
+                                d="M19 3h-1V1h-2v2H8V1H6v2H5c-1.11 0-1.99.9-1.99 2L3 19c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V8h14v11zM7 10h5v5H7v-5z" />
+                        </svg>
+                    </div>
+                    <h3>Fecha & Hora</h3>
+                    <p class="detail-main">Viernes 24</p>
+                    <p class="detail-sub">8:00 PM</p>
+                </div>
+
+                <div class="detail-card">
+                    <div class="detail-icon">
+                        <!-- Map Marker Icon SVG -->
+                        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path
+                                d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z" />
+                        </svg>
+                    </div>
+                    <h3>Lugar</h3>
+                    <p class="detail-main">El Mirador</p>
+                    <p class="detail-sub">Restaurante Mirador</p>
+                    <a href="https://maps.google.com/?q=Restaurante+El+Mirador" target="_blank" class="maps-link">Ver
+                        ubicación en mapa</a>
+                </div>
+            </div>
+
+            <!-- Privacy Policy Notice Card -->
+            <div class="privacy-card">
+                <svg class="privacy-icon-svg" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path
+                        d="M2.27 2.27L1.41 3.13 4 5.72V19c0 1.1.9 2 2 2h13.27l1.6 1.6 0.86-0.86L2.27 2.27zM6 19V7.72l11.28 11.28H6zM9.8 4.12L11.14 2.65C11.43 2.33 11.83 2.14 12.27 2.14H15.73C16.17 2.14 16.57 2.33 16.86 2.65L18.2 4.12C18.42 4.36 18.73 4.5 19.05 4.5H21C22.1 4.5 23 5.4 23 6.5V17.33L21 15.33V6.5H18L16.2 4.5H11.8L10.3 6.17 8.8 4.67 9.8 4.12zM12 9C13.66 9 15 10.34 15 12C15 12.38 14.93 12.74 14.8 13.07L10.93 9.2C11.26 9.07 11.62 9 12 9z" />
+                    <line x1="2" y1="2" x2="22" y2="22" stroke="var(--gold)" stroke-width="2" />
+                </svg>
+                <h3>Evento Exclusivo & Privado</h3>
+                <p>Para vivir al máximo esta noche íntima, solicitamos amablemente evitar tomar fotos, grabar videos o
+                    subir historias/estados de este día a las redes sociales. ¡Dejemos los teléfonos y disfrutemos el
+                    presente!</p>
+            </div>
+
+            <!-- RSVP (Registration Form) -->
+            <div class="rsvp-section" id="rsvp-container">
+                <h2>Confirmar Asistencia</h2>
+                <p class="rsvp-desc">Por favor, indícanos si te veremos allí para coordinar todos los detalles.</p>
+
+                <form id="rsvp-form">
+                    <!-- Name Input -->
+                    <div class="form-group">
+                        <label for="nombre" class="form-label">Nombre y Apellido</label>
+                        <input type="text" id="nombre" name="nombre" class="form-input"
+                            placeholder="Ingresa tu nombre completo" required autocomplete="off"
+                            pattern="^[a-zA-ZáéíóúÁÉÍÓÚñÑüÜ\s-]+$" title="Por favor, ingresa solo letras y espacios.">
+                    </div>
+
+                    <!-- Custom Chip Selector for Attendance -->
+                    <div class="form-group">
+                        <label class="form-label">¿Asistirás a la Fiesta?</label>
+                        <div class="rsvp-options">
+                            <div class="rsvp-option active" data-value="¡Sí, ahí estaré! 🥂">
+                                <span class="rsvp-emoji">💃</span>
+                                <span class="rsvp-text">¡Sí, asistiré!</span>
+                            </div>
+                            <div class="rsvp-option" data-value="No podré asistir 😢">
+                                <span class="rsvp-emoji">😢</span>
+                                <span class="rsvp-text">No podré ir</span>
+                            </div>
+                        </div>
+                        <input type="hidden" name="asistencia" id="asistencia-input" value="¡Sí, ahí estaré! 🥂">
+                    </div>
+
+                    <!-- Submit Button -->
+                    <button type="submit" class="submit-btn" id="submit-btn">
+                        <span id="btn-text">Confirmar Asistencia</span>
+                        <div class="spinner" id="btn-spinner" style="display: none;"></div>
+                    </button>
+                </form>
+
+                <!-- Success Screen (Hidden by default) -->
+                <div class="success-screen" id="success-screen" style="display: none;">
+                    <span class="success-emoji">🎉</span>
+                    <h2>¡Confirmación Recibida!</h2>
+                    <p class="success-message" id="success-message">¡Tu respuesta ha sido registrada exitosamente!</p>
+                    <div class="success-details">
+                        Te esperamos el <strong>Viernes 24 a las 8:00 PM</strong> en <strong>Restaurante El
+                            Mirador</strong>. ¡Prepárate para la fiesta! 🥂✨
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <p class="footer">Laura's Birthday Celebration • 2026</p>
+    </div>
+
+    <!-- JS Logic -->
+    <script>
+        // ==========================================
+        // CONFIGURACIÓN: Reemplaza con la URL de tu Web App de Google Apps Script
+        // ==========================================
+        const APP_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyZNGDhFCgqwVpYixXXvRkTP_DT6TkreIehWOkbpB9fr4FY11Gtj7Qvfu9fi4yWAlf6Ew/exec";
+
+        // DOM Elements
+        const audio = document.getElementById("bg-music");
+        const openBtn = document.getElementById("open-btn");
+        const splash = document.getElementById("splash");
+        const musicToggle = document.getElementById("music-toggle");
+        const rsvpOptions = document.querySelectorAll(".rsvp-option");
+        const asistenciaInput = document.getElementById("asistencia-input");
+        const rsvpForm = document.getElementById("rsvp-form");
+        const submitBtn = document.getElementById("submit-btn");
+        const btnText = document.getElementById("btn-text");
+        const btnSpinner = document.getElementById("btn-spinner");
+        const successScreen = document.getElementById("success-screen");
+        const successMessage = document.getElementById("success-message");
+        const particlesContainer = document.getElementById("particles");
+        const nombreInput = document.getElementById("nombre");
+
+        // 1. SPLASH SCREEN & MUSIC PLAY
+        openBtn.addEventListener("click", () => {
+            // Intenta reproducir audio
+            audio.play().then(() => {
+                musicToggle.classList.add("playing");
+            }).catch(err => {
+                console.warn("Autoplay bloqueado o archivo no encontrado. Esperando interacción.", err);
+            });
+
+            // Transición del Splash
+            splash.classList.add("fade-out");
+
+            // Crear partículas flotantes
+            setTimeout(() => {
+                createParticles();
+            }, 600);
+        });
+
+        // 2. CONTROLES DE MÚSICA
+        musicToggle.addEventListener("click", () => {
+            if (audio.paused) {
+                audio.play().then(() => {
+                    musicToggle.classList.add("playing");
+                });
+            } else {
+                audio.pause();
+                musicToggle.classList.remove("playing");
+            }
+        });
+
+        // 3. GENERADOR DE PARTÍCULAS
+        function createParticles() {
+            const count = 40;
+            const colors = ['#ff007f', '#8a2be2', '#d4af37', '#ffffff', '#ff00ff'];
+
+            for (let i = 0; i < count; i++) {
+                const particle = document.createElement("div");
+                particle.classList.add("particle");
+
+                const size = Math.random() * 6 + 2; // 2px a 8px
+                particle.style.width = `${size}px`;
+                particle.style.height = `${size}px`;
+
+                particle.style.left = `${Math.random() * 100}vw`;
+
+                // Color aleatorio
+                particle.style.background = colors[Math.floor(Math.random() * colors.length)];
+
+                // Opacidad y velocidad aleatorias
+                particle.style.opacity = Math.random() * 0.4 + 0.2;
+                particle.style.animationDuration = `${Math.random() * 12 + 8}s`; // 8s a 20s
+                particle.style.animationDelay = `${Math.random() * -15}s`;
+
+                particlesContainer.appendChild(particle);
+            }
+        }
+
+        // 4. OPCIONES PERSONALIZADAS DE RSVP (CHIPS)
+        rsvpOptions.forEach(option => {
+            option.addEventListener("click", () => {
+                rsvpOptions.forEach(opt => opt.classList.remove("active"));
+                option.classList.add("active");
+                asistenciaInput.value = option.getAttribute("data-value");
+            });
+        });
+
+        // 5. RELOJ DE CUENTA REGRESIVA
+        // Asumimos Viernes 24 de Julio, 2026 a las 20:00:00 (basado en la hora actual de Julio 2026)
+        const targetDate = new Date("2026-07-24T20:00:00").getTime();
+
+        function updateCountdown() {
+            const now = new Date().getTime();
+            const distance = targetDate - now;
+
+            if (distance < 0) {
+                document.getElementById("countdown").innerHTML = "<div class='countdown-expired'>¡La fiesta ha comenzado! 🎉🕺</div>";
+                clearInterval(countdownInterval);
+                return;
+            }
+
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+            document.getElementById("days").innerText = String(days).padStart(2, '0');
+            document.getElementById("hours").innerText = String(hours).padStart(2, '0');
+            document.getElementById("minutes").innerText = String(minutes).padStart(2, '0');
+            document.getElementById("seconds").innerText = String(seconds).padStart(2, '0');
+        }
+
+        const countdownInterval = setInterval(updateCountdown, 1000);
+        updateCountdown();
+
+        // 6. VALIDACIONES Y PREVENCIÓN DE DUPLICADOS (CACHE)
+        
+        // Validación del nombre: Solo permite letras, espacios y caracteres especiales de español
+        nombreInput.addEventListener("input", (e) => {
+            const rawValue = e.target.value;
+            // Permitimos letras, espacios, guiones y caracteres de acentuación del español
+            const cleanValue = rawValue.replace(/[^a-zA-ZáéíóúÁÉÍÓÚñÑüÜ\s-]/g, "");
+            if (rawValue !== cleanValue) {
+                e.target.value = cleanValue;
+            }
+        });
+
+        // Comprobación de duplicados por LocalStorage
+        function checkExistingRegistration() {
+            const isRegistered = localStorage.getItem("laura_rsvp_registered");
+            const registeredName = localStorage.getItem("laura_rsvp_name");
+            
+            if (isRegistered === "true" && registeredName) {
+                rsvpForm.style.display = "none";
+                successScreen.style.display = "block";
+                successMessage.innerHTML = `¡Hola <strong>${registeredName}</strong>, ya confirmaste tu asistencia!`;
+            }
+        }
+
+        // Ejecutar comprobación en carga
+        checkExistingRegistration();
+
+        // 7. ENVÍO DEL FORMULARIO Y CONEXIÓN CON APPS SCRIPT
+        rsvpForm.addEventListener("submit", (e) => {
+            e.preventDefault();
+
+            const nombreVal = nombreInput.value.trim();
+            const asistenciaVal = asistenciaInput.value;
+
+            // Validación robusta antes de enviar
+            if (!nombreVal) {
+                alert("Por favor ingresa tu Nombre y Apellido.");
+                return;
+            }
+            if (/[^a-zA-ZáéíóúÁÉÍÓÚñÑüÜ\s-]/.test(nombreVal)) {
+                alert("El nombre solo debe contener letras y espacios.");
+                return;
+            }
+
+            // Estado de Carga
+            submitBtn.disabled = true;
+            btnText.innerText = "Enviando...";
+            btnSpinner.style.display = "block";
+
+            const payload = {
+                nombre: nombreVal,
+                asistencia: asistenciaVal
+            };
+
+            // Modo Demo (si la URL no ha sido configurada)
+            if (APP_SCRIPT_URL === "TU_URL_DE_APPS_SCRIPT_AQUI" || !APP_SCRIPT_URL.startsWith("https://")) {
+                console.info("Configura la variable APP_SCRIPT_URL con la URL de tu Google Apps Script para guardar de forma real en Sheets.");
+                setTimeout(() => {
+                    // Guardar en caché local
+                    localStorage.setItem("laura_rsvp_registered", "true");
+                    localStorage.setItem("laura_rsvp_name", nombreVal);
+
+                    rsvpForm.style.display = "none";
+                    successScreen.style.display = "block";
+                    successMessage.innerHTML = `¡Tu asistencia ha sido registrada con éxito, <strong>${nombreVal}</strong>!<br><span style="color:var(--gold); font-size: 0.85rem;">(Modo Demo: Configura la URL de Apps Script en index.html para guardar los datos en Google Sheets)</span>`;
+                    checkExistingRegistration();
+                }, 1500);
+                return;
+            }
+
+            // Envío real mediante Fetch
+            // Nota: enviamos como text/plain para evitar problemas de CORS preflight (simple request)
+            fetch(APP_SCRIPT_URL, {
+                method: "POST",
+                mode: "no-cors", // Evita fallos de CORS debido a la redirección de Apps Script
+                headers: {
+                    "Content-Type": "text/plain"
+                },
+                body: JSON.stringify(payload)
+            })
+                .then(() => {
+                    // Guardar en caché local
+                    localStorage.setItem("laura_rsvp_registered", "true");
+                    localStorage.setItem("laura_rsvp_name", nombreVal);
+
+                    // Al usar 'no-cors' la respuesta es opaca (status 0), pero Apps Script procesa la fila con éxito
+                    rsvpForm.style.display = "none";
+                    successScreen.style.display = "block";
+                    successMessage.innerHTML = `¡Tu asistencia ha sido registrada con éxito, <strong>${nombreVal}</strong>!`;
+                    checkExistingRegistration();
+                })
+                .catch(error => {
+                    console.error("Error al enviar registro:", error);
+
+                    // Fallback por si hay algún corte real de conexión
+                    alert("Ocurrió un error al enviar tus datos. Si sigues teniendo problemas, por favor confírmale directamente a Laura.");
+                    submitBtn.disabled = false;
+                    btnText.innerText = "Confirmar Asistencia";
+                    btnSpinner.style.display = "none";
+                });
+        });
+    </script>
+</body>
+
+</html>

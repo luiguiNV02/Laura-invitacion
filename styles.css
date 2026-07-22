@@ -1,0 +1,948 @@
+/* ==========================================
+   1. VARIABLES & SYSTEM DESIGN
+   ========================================== */
+:root {
+    --bg-dark-1: #090514;
+    --bg-dark-2: #0c0728;
+    --bg-dark-3: #05020c;
+    --neon-magenta: #ff007f;
+    --neon-violet: #8a2be2;
+    --gold: #d4af37;
+    --gold-light: #f3e5ab;
+    --white: #ffffff;
+    --text-muted: rgba(255, 255, 255, 0.7);
+    --glass-bg: rgba(15, 10, 30, 0.65);
+    --glass-border: rgba(255, 255, 255, 0.08);
+    --glass-shadow: rgba(0, 0, 0, 0.5);
+    --font-serif: 'Cinzel Decorative', serif;
+    --font-sans: 'Outfit', sans-serif;
+}
+
+/* ==========================================
+   2. GENERAL STYLES & RESET
+   ========================================== */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: var(--font-sans);
+    background-color: var(--bg-dark-1);
+    background-image: radial-gradient(circle at 50% 10%, var(--bg-dark-2) 0%, var(--bg-dark-3) 100%);
+    color: var(--white);
+    min-height: 100vh;
+    overflow-x: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    position: relative;
+}
+
+/* Ambient floating light orbs */
+.orb {
+    position: fixed;
+    border-radius: 50%;
+    filter: blur(80px);
+    z-index: -1;
+    opacity: 0.3;
+    animation: float 25s infinite alternate ease-in-out;
+    pointer-events: none;
+}
+
+.orb-1 {
+    width: 300px;
+    height: 300px;
+    background: var(--neon-magenta);
+    top: 10%;
+    left: -50px;
+    animation-duration: 20s;
+}
+
+.orb-2 {
+    width: 400px;
+    height: 400px;
+    background: var(--neon-violet);
+    bottom: 5%;
+    right: -100px;
+    animation-duration: 28s;
+}
+
+.orb-3 {
+    width: 250px;
+    height: 250px;
+    background: var(--gold);
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    opacity: 0.12;
+    animation-duration: 22s;
+}
+
+@keyframes float {
+    0% { transform: translate(0, 0) scale(1); }
+    50% { transform: translate(40px, -60px) scale(1.1); }
+    100% { transform: translate(-30px, 40px) scale(0.9); }
+}
+
+/* Dynamic background particles */
+.particles-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+    z-index: -2;
+    pointer-events: none;
+}
+
+.particle {
+    position: absolute;
+    border-radius: 50%;
+    animation: moveParticle linear infinite;
+}
+
+@keyframes moveParticle {
+    0% {
+        transform: translateY(105vh) translateX(0) rotate(0deg);
+    }
+    100% {
+        transform: translateY(-10vh) translateX(50px) rotate(360deg);
+    }
+}
+
+/* ==========================================
+   3. SPLASH SCREEN (COVER ENVELOPE)
+   ========================================== */
+.splash {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at center, #130a2d 0%, var(--bg-dark-3) 100%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    transition: all 1.2s cubic-bezier(0.77, 0, 0.175, 1);
+}
+
+.splash.fade-out {
+    opacity: 0;
+    visibility: hidden;
+    transform: scale(1.08);
+}
+
+.envelope {
+    background: rgba(20, 12, 38, 0.6);
+    border: 1px solid rgba(212, 175, 55, 0.25);
+    border-radius: 24px;
+    padding: 50px 40px;
+    max-width: 420px;
+    width: 90%;
+    text-align: center;
+    box-shadow: 
+        0 30px 60px rgba(0, 0, 0, 0.8), 
+        0 0 40px rgba(138, 43, 226, 0.2),
+        inset 0 1px 0 rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    animation: pulseCard 3s infinite ease-in-out;
+}
+
+@keyframes pulseCard {
+    0%, 100% { box-shadow: 0 30px 60px rgba(0,0,0,0.8), 0 0 30px rgba(138, 43, 226, 0.15); }
+    50% { box-shadow: 0 30px 60px rgba(0,0,0,0.8), 0 0 50px rgba(255, 0, 127, 0.25); }
+}
+
+.crown-icon {
+    font-size: 3.5rem;
+    margin-bottom: 15px;
+    filter: drop-shadow(0 0 10px rgba(212, 175, 55, 0.6));
+    animation: bounceCrown 2s infinite alternate ease-in-out;
+}
+
+@keyframes bounceCrown {
+    0% { transform: translateY(0) scale(1); }
+    100% { transform: translateY(-8px) scale(1.05); }
+}
+
+.vip-tag {
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 4px;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 12px;
+    text-shadow: 0 0 10px rgba(212, 175, 55, 0.3);
+}
+
+.splash-title {
+    font-family: var(--font-serif);
+    font-size: 2.2rem;
+    color: var(--white);
+    margin-bottom: 8px;
+    letter-spacing: 1px;
+}
+
+.splash-subtitle {
+    font-size: 0.95rem;
+    color: var(--text-muted);
+    margin-bottom: 35px;
+    letter-spacing: 2px;
+}
+
+/* Glowing Elegant Button */
+.open-btn {
+    background: linear-gradient(135deg, var(--gold) 0%, #b8860b 100%);
+    border: none;
+    border-radius: 50px;
+    padding: 16px 36px;
+    color: #000;
+    font-family: var(--font-sans);
+    font-size: 0.95rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    cursor: pointer;
+    position: relative;
+    z-index: 1;
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    box-shadow: 0 10px 25px rgba(212, 175, 55, 0.4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.open-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 15px 35px rgba(212, 175, 55, 0.7);
+    background: linear-gradient(135deg, var(--gold-light) 0%, var(--gold) 100%);
+}
+
+.open-btn:active {
+    transform: translateY(-1px);
+}
+
+/* ==========================================
+   4. FLOATING MUSIC CONTROLLER
+   ========================================== */
+.music-toggle {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: rgba(10, 5, 25, 0.85);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    z-index: 100;
+    transition: all 0.3s ease;
+}
+
+.music-toggle:hover {
+    transform: scale(1.08);
+    border-color: rgba(255, 0, 127, 0.5);
+    box-shadow: 0 0 15px rgba(255, 0, 127, 0.4);
+}
+
+.music-bars {
+    display: flex;
+    align-items: flex-end;
+    gap: 3px;
+    height: 18px;
+}
+
+.bar {
+    width: 3px;
+    height: 4px;
+    background-color: var(--neon-magenta);
+    border-radius: 2px;
+    transition: height 0.3s ease;
+}
+
+/* When playing, animate bars */
+.music-toggle.playing .bar:nth-child(1) {
+    animation: bounceBar 0.8s ease-in-out infinite alternate;
+}
+
+.music-toggle.playing .bar:nth-child(2) {
+    animation: bounceBar 1.2s ease-in-out infinite alternate 0.2s;
+}
+
+.music-toggle.playing .bar:nth-child(3) {
+    animation: bounceBar 0.9s ease-in-out infinite alternate 0.1s;
+}
+
+.music-toggle.playing .bar:nth-child(4) {
+    animation: bounceBar 1.1s ease-in-out infinite alternate 0.3s;
+}
+
+.music-toggle.playing .bar:nth-child(even) {
+    background-color: var(--gold);
+}
+
+@keyframes bounceBar {
+    0% { height: 4px; }
+    100% { height: 18px; }
+}
+
+/* ==========================================
+   5. MAIN CONTENT & CARD
+   ========================================== */
+.container {
+    width: 100%;
+    max-width: 580px;
+    padding: 80px 20px 60px 20px;
+    z-index: 10;
+}
+
+.invitation-card {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: 28px;
+    padding: 45px 35px;
+    box-shadow: 
+        0 25px 50px rgba(0, 0, 0, 0.5), 
+        inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    animation: slideInUp 1s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes slideInUp {
+    from { transform: translateY(50px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+
+/* Top decorative line with glowing neon gradient */
+.invitation-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--neon-magenta), var(--neon-violet), var(--gold));
+}
+
+.card-glow {
+    position: absolute;
+    top: -150px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 320px;
+    height: 320px;
+    background: radial-gradient(circle, rgba(255, 0, 127, 0.15) 0%, rgba(0, 0, 0, 0) 70%);
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* Typography & Headings */
+.invitation-header {
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 5px;
+    color: var(--neon-magenta);
+    text-transform: uppercase;
+    margin-bottom: 12px;
+    position: relative;
+}
+
+.decor-divider {
+    width: 60px;
+    height: 2px;
+    background: var(--gold);
+    margin: 0 auto 20px auto;
+    position: relative;
+    box-shadow: 0 0 5px var(--gold);
+}
+
+.invitation-subtext {
+    font-size: 1.1rem;
+    font-weight: 300;
+    color: var(--white);
+    margin-bottom: 8px;
+    opacity: 0.9;
+}
+
+.laura-title {
+    font-family: var(--font-serif);
+    font-size: 3.8rem;
+    font-weight: 700;
+    background: linear-gradient(135deg, var(--white) 20%, var(--gold-light) 60%, var(--gold) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin: 5px 0 15px 0;
+    letter-spacing: 3px;
+    filter: drop-shadow(0 2px 8px rgba(212, 175, 55, 0.4));
+    animation: textGlow 4s infinite alternate ease-in-out;
+}
+
+@keyframes textGlow {
+    0% { filter: drop-shadow(0 2px 8px rgba(212, 175, 55, 0.4)); }
+    100% { filter: drop-shadow(0 2px 18px rgba(255, 0, 127, 0.5)); }
+}
+
+.event-tagline {
+    font-size: 1rem;
+    color: var(--text-muted);
+    margin-bottom: 35px;
+    line-height: 1.5;
+}
+
+/* ==========================================
+   6. COUNTDOWN TIMER
+   ========================================== */
+.countdown-container {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-bottom: 40px;
+    position: relative;
+    z-index: 2;
+}
+
+.countdown-item {
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: 16px;
+    width: 75px;
+    padding: 12px 5px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    backdrop-filter: blur(5px);
+}
+
+.countdown-num {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--gold);
+    text-shadow: 0 0 10px rgba(212, 175, 55, 0.3);
+    margin-bottom: 4px;
+}
+
+.countdown-label {
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--text-muted);
+    font-weight: 600;
+}
+
+.countdown-expired {
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--neon-magenta);
+    text-shadow: 0 0 10px rgba(255, 0, 127, 0.5);
+    letter-spacing: 1px;
+}
+
+/* ==========================================
+   7. DETAILS GRID
+   ========================================== */
+.details-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-bottom: 40px;
+    position: relative;
+    z-index: 2;
+}
+
+@media (max-width: 480px) {
+    .details-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.detail-card {
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: 20px;
+    padding: 24px 18px;
+    transition: all 0.3s cubic-bezier(0.165, 0.84, 0.44, 1);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.detail-card:hover {
+    background: rgba(255, 255, 255, 0.05);
+    border-color: rgba(255, 0, 127, 0.3);
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+}
+
+.detail-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: rgba(138, 43, 226, 0.15);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 12px;
+    box-shadow: 0 0 10px rgba(138, 43, 226, 0.1);
+}
+
+.detail-icon svg {
+    width: 22px;
+    height: 22px;
+    fill: var(--neon-magenta);
+}
+
+.detail-card h3 {
+    font-size: 0.8rem;
+    letter-spacing: 2px;
+    color: var(--neon-magenta);
+    margin-bottom: 8px;
+    text-transform: uppercase;
+    font-weight: 700;
+}
+
+.detail-main {
+    font-size: 1.15rem;
+    font-weight: 700;
+    margin-bottom: 4px;
+    color: var(--white);
+}
+
+.detail-sub {
+    font-size: 0.88rem;
+    color: var(--text-muted);
+}
+
+.maps-link {
+    display: inline-flex;
+    align-items: center;
+    margin-top: 10px;
+    font-size: 0.82rem;
+    color: var(--gold);
+    text-decoration: none;
+    border-bottom: 1px dashed var(--gold);
+    transition: all 0.3s ease;
+    font-weight: 600;
+}
+
+.maps-link:hover {
+    color: var(--white);
+    border-bottom-color: var(--white);
+}
+
+/* ==========================================
+   8. PRIVACY CARD
+   ========================================== */
+.privacy-card {
+    background: rgba(212, 175, 55, 0.04);
+    border: 1px dashed rgba(212, 175, 55, 0.35);
+    border-radius: 20px;
+    padding: 25px 22px;
+    margin-bottom: 40px;
+    text-align: center;
+    position: relative;
+    z-index: 2;
+}
+
+.privacy-card h3 {
+    color: var(--gold);
+    font-size: 1.05rem;
+    margin-bottom: 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    letter-spacing: 1px;
+    font-weight: 700;
+}
+
+.privacy-card p {
+    color: #ebdcb2;
+    font-size: 0.88rem;
+    line-height: 1.6;
+}
+
+.privacy-icon-svg {
+    width: 32px;
+    height: 32px;
+    margin-bottom: 10px;
+    fill: var(--gold);
+}
+
+/* ==========================================
+   9. REGISTRATION FORM (RSVP)
+   ========================================== */
+.rsvp-section {
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    padding-top: 35px;
+    position: relative;
+    z-index: 2;
+}
+
+.rsvp-section h2 {
+    font-family: var(--font-serif);
+    font-size: 1.6rem;
+    color: var(--white);
+    margin-bottom: 8px;
+    letter-spacing: 1px;
+}
+
+.rsvp-desc {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    margin-bottom: 25px;
+}
+
+.form-group {
+    margin-bottom: 22px;
+    text-align: left;
+}
+
+.form-label {
+    display: block;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--gold);
+    margin-bottom: 8px;
+    font-weight: 700;
+}
+
+.form-input {
+    width: 100%;
+    background: rgba(0, 0, 0, 0.4);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 12px;
+    padding: 14px 18px;
+    color: var(--white);
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    outline: none;
+    transition: all 0.3s ease;
+}
+
+.form-input:focus {
+    border-color: var(--neon-violet);
+    box-shadow: 0 0 12px rgba(138, 43, 226, 0.4);
+    background: rgba(0, 0, 0, 0.6);
+}
+
+/* Custom Selector for Attendance */
+.rsvp-options {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 25px;
+    justify-content: center;
+}
+
+.rsvp-option {
+    flex: 1;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 14px;
+    padding: 18px 10px;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+}
+
+.rsvp-option:hover {
+    background: rgba(255, 255, 255, 0.07);
+    border-color: rgba(255, 0, 127, 0.4);
+    transform: translateY(-2px);
+}
+
+.rsvp-option.active {
+    background: linear-gradient(135deg, rgba(255, 0, 127, 0.15), rgba(138, 43, 226, 0.15));
+    border-color: var(--neon-magenta);
+    box-shadow: 0 0 15px rgba(255, 0, 127, 0.25);
+    transform: translateY(-2px);
+}
+
+.rsvp-emoji {
+    font-size: 1.8rem;
+}
+
+.rsvp-text {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--white);
+    letter-spacing: 0.5px;
+}
+
+/* Submit Button */
+.submit-btn {
+    width: 100%;
+    background: linear-gradient(135deg, var(--neon-magenta) 0%, var(--neon-violet) 100%);
+    border: none;
+    border-radius: 12px;
+    padding: 16px;
+    color: var(--white);
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    cursor: pointer;
+    box-shadow: 0 6px 20px rgba(255, 0, 127, 0.3);
+    transition: all 0.3s ease;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+}
+
+.submit-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(255, 0, 127, 0.5);
+    filter: brightness(1.08);
+}
+
+.submit-btn:disabled {
+    background: #2b2b36;
+    color: rgba(255, 255, 255, 0.3);
+    cursor: not-allowed;
+    box-shadow: none;
+    transform: none;
+}
+
+.spinner {
+    width: 20px;
+    height: 20px;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    border-radius: 50%;
+    border-top-color: var(--white);
+    animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+/* ==========================================
+   10. SUCCESS SCREEN & FEEDBACK
+   ========================================== */
+.success-screen {
+    text-align: center;
+    padding: 30px 10px 10px 10px;
+    animation: scaleIn 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275) both;
+}
+
+@keyframes scaleIn {
+    from { transform: scale(0.85); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+
+.success-emoji {
+    font-size: 4rem;
+    margin-bottom: 20px;
+    animation: floatEmoji 1.5s infinite alternate ease-in-out;
+    display: inline-block;
+}
+
+@keyframes floatEmoji {
+    0% { transform: translateY(0) rotate(0deg); }
+    100% { transform: translateY(-12px) rotate(8deg); }
+}
+
+.success-screen h2 {
+    color: var(--gold);
+    font-family: var(--font-serif);
+    margin-bottom: 12px;
+    font-size: 1.8rem;
+}
+
+.success-message {
+    font-size: 1rem;
+    line-height: 1.6;
+    margin-bottom: 25px;
+    color: var(--white);
+}
+
+.success-details {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 16px;
+    padding: 20px;
+    font-size: 0.92rem;
+    color: var(--text-muted);
+    line-height: 1.6;
+}
+
+.success-details strong {
+    color: var(--white);
+}
+
+/* ==========================================
+   11. FOOTER
+   ========================================== */
+.footer {
+    margin-top: 30px;
+    text-align: center;
+    font-size: 0.8rem;
+    color: rgba(255, 255, 255, 0.35);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+/* ==========================================
+   12. RESPONSIVE DESIGN & MOBILE OPTIMIZATIONS
+   ========================================== */
+@media (max-width: 600px) {
+    .container {
+        padding: 60px 12px 40px 12px;
+    }
+    
+    .invitation-card {
+        padding: 35px 20px;
+        border-radius: 20px;
+    }
+    
+    .laura-title {
+        font-size: 3rem;
+        margin-bottom: 12px;
+    }
+    
+    .event-tagline {
+        font-size: 0.92rem;
+        margin-bottom: 25px;
+    }
+}
+
+@media (max-width: 480px) {
+    .music-toggle {
+        top: 15px;
+        right: 15px;
+        width: 42px;
+        height: 42px;
+    }
+    
+    .music-bars {
+        height: 14px;
+        gap: 2px;
+    }
+    
+    .bar {
+        width: 2.5px;
+    }
+    
+    @keyframes bounceBar {
+        0% { height: 3px; }
+        100% { height: 14px; }
+    }
+    
+    .envelope {
+        padding: 35px 25px;
+    }
+    
+    .splash-title {
+        font-size: 1.8rem;
+    }
+    
+    .countdown-container {
+        gap: 10px;
+        margin-bottom: 30px;
+    }
+    
+    .countdown-item {
+        width: 68px;
+        border-radius: 12px;
+        padding: 8px 2px;
+    }
+    
+    .countdown-num {
+        font-size: 1.5rem;
+    }
+    
+    .countdown-label {
+        font-size: 0.65rem;
+    }
+    
+    .privacy-card {
+        padding: 20px 15px;
+        margin-bottom: 30px;
+    }
+    
+    .privacy-card p {
+        font-size: 0.82rem;
+    }
+    
+    .rsvp-options {
+        gap: 10px;
+    }
+    
+    .rsvp-option {
+        padding: 12px 5px;
+    }
+    
+    .rsvp-emoji {
+        font-size: 1.4rem;
+    }
+    
+    .rsvp-text {
+        font-size: 0.8rem;
+    }
+    
+    .success-screen h2 {
+        font-size: 1.5rem;
+    }
+    
+    .success-details {
+        padding: 15px;
+        font-size: 0.85rem;
+    }
+}
+
+/* For very small devices like iPhone SE */
+@media (max-width: 360px) {
+    .laura-title {
+        font-size: 2.5rem;
+    }
+    
+    .countdown-container {
+        gap: 6px;
+    }
+    
+    .countdown-item {
+        width: 58px;
+    }
+    
+    .countdown-num {
+        font-size: 1.25rem;
+    }
+    
+    .countdown-label {
+        font-size: 0.6rem;
+    }
+    
+    .rsvp-options {
+        flex-direction: column; /* Stack chips vertically on ultra-small screens */
+        gap: 8px;
+    }
+    
+    .rsvp-option {
+        flex-direction: row;
+        justify-content: center;
+        gap: 12px;
+        padding: 10px;
+    }
+}
